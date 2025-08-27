@@ -6,16 +6,25 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:05:05 by armeneze          #+#    #+#             */
-/*   Updated: 2025/08/20 10:12:34 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/08/27 10:39:30 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
-# define BUFFER_SIZE 1
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 # include <stdlib.h>
 # include <fcntl.h>
 # include <unistd.h>
+
+typedef struct s_list
+{
+	char			*content;
+	struct s_list	*next;
+}	t_list;
 
 char	*get_next_line(int fd);
 
