@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:05:05 by armeneze          #+#    #+#             */
-/*   Updated: 2025/08/27 10:39:30 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:36:28 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,10 @@ typedef struct s_list
 }	t_list;
 
 char	*get_next_line(int fd);
+char	*ft_strchr(const char *s, int c);
+size_t	ft_strlen(const char *string);
+char	*ft_strjoin(char const *s1, char const *s2);
+
 
 
 #endif
