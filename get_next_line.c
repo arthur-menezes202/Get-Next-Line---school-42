@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:08:14 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/05 11:09:06 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/08 18:55:46 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,80 +17,58 @@
 #include <unistd.h>
 #include <stddef.h>
 
-char	*line_after_n(char *string)
+char	*line_after_n(char *buffer_rest)
 {
-	int		count;
-	int		local_n;
-	char	*result;
+	char	*newline_pos;
+	char	*remaining_line;
+	int		remaining_len;
 
-	count = 0;
-	while (string[count] != '\0')
+	newline_pos = ft_strchr(buffer_rest, '\n');
+	if (newline_pos == NULL || *(newline_pos + 1) == '\0')
 	{
-		if (string[count] == '\n')
-		{
-			local_n = count;
-			break ;
-		}
-		count ++;
+		return (NULL);
 	}
-	result = malloc((ft_strlen(string) - local_n) * sizeof(char));
-	count = 0;
-	while (count < ft_strlen(string) - local_n - 1)
+	remaining_len = ft_strlen(newline_pos + 1);
+	remaining_line = malloc(sizeof(char) * (remaining_len + 1));
+	if (remaining_line == NULL)
 	{
-		result[count] = string[count + local_n + 1];
-		count ++;
+		return (NULL);
 	}
-	result[count] = '\0';
-	//free(string);
-	return (result);
+	free(buffer_rest);
+	ft_strcpy(remaining_line, newline_pos + 1);
+	return (remaining_line);
 }
 
 char	*line_before_n(char *string)
 {
-	int		count;
-	int		local_n;
+	char	*newline_pos;
+	char	*end_of_line;
 	char	*result;
+	size_t	len;
 
-	count = 0;
-	while (string[count] != '\0')
-	{
-		if (string[count] == '\n')
-		{
-			local_n = count;
-			break ;
-		}
-		count ++;
-	}
-	result = malloc((local_n + 2) * sizeof(char));
-	count = 0;
-	while (count < local_n + 1)
-	{
-		result[count] = string[count];
-		count ++;
-	}
-	result[count] = '\0';
+	newline_pos = ft_strchr(string, '\n');
+	if (newline_pos)
+		end_of_line = newline_pos;
+	else
+		end_of_line = ft_strchr(string, '\0');
+	if (*string == '\0')
+		return (NULL);
+	len = end_of_line - string + 1;
+	result = malloc(sizeof(char) * (len + 1));
+	if (!result)
+		return (NULL);
+	ft_strncpy(result, string, len);
+	result[len] = '\0';
+	free(string);
 	return (result);
-}
-
-char	*test_if_yes_return_n_else_0(char **buffer_rest)
-{
-	char	*line;
-	char	*temp_rest;
-
-	if (ft_strchr(*buffer_rest, '\n'))
-	{
-		line = line_before_n(*buffer_rest);
-		temp_rest = line_after_n(*buffer_rest);
-		*buffer_rest = temp_rest;
-		return (line);
-	}
-	return (NULL);
 }
 
 char	*ft_strjoin_free(char *buffer_rest, char *buffer)
 {
 	char	*result;
 
+	if (buffer == NULL)
+		return (buffer_rest);
 	result = ft_strjoin(buffer_rest, buffer);
 	free(buffer_rest);
 	return (result);
@@ -101,28 +79,33 @@ char	*get_next_line(int fd)
 	static char	*buffer_rest;
 	char		*buffer;
 	int			bytes_read;
-	char		*temp;
+	char		*line;
 
-	if (fd <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	bytes_read = 1;
-	while (bytes_read > 0)
+	while (bytes_read > 0 && !ft_strchr(buffer_rest, '\n'))
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read < 0)
+		if (bytes_read == -1)
+		{
+			free(buffer);
 			return (NULL);
+		}
 		buffer[bytes_read] = '\0';
 		buffer_rest = ft_strjoin_free(buffer_rest, buffer);
-		if (ft_strchr(buffer, '\n'))
-		{
-			temp = line_before_n(buffer_rest);
-			break ;
-		}
 	}
-	buffer_rest = line_after_n(buffer_rest);
 	free(buffer);
-	return (temp);
+	if ((!buffer_rest || *buffer_rest == '\0'))
+	{
+		free(buffer_rest);
+		buffer_rest = NULL;
+		return (NULL);
+	}
+	line = line_before_n(buffer_rest);
+	buffer_rest = line_after_n(buffer_rest);
+	return (line);
 }
 // valgrind --vgdb-error=0 --show-leak-kinds=all --leak-check=full ./a.out
 // gdb -tui ./a.out

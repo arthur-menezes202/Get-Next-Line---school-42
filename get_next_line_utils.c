@@ -6,15 +6,15 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:59:08 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/03 11:29:36 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/08 18:55:56 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(const char *s)
+int	ft_strlen(const char *s)
 {
-	size_t	contador;
+	int	contador;
 
 	contador = 0;
 	while (s[contador] != '\0')
@@ -25,7 +25,7 @@ size_t	ft_strlen(const char *s)
 }
 
 
-char	*ft_strchr(const char *s, int c)
+char	*ft_strchr(char *s, int c)
 {
 	if (!s)
 		return (NULL);
@@ -46,7 +46,7 @@ char	*ft_strchr(const char *s, int c)
 
 char	*ft_strcpy(char *dest, const char *src)
 {
-	int	i;
+	unsigned int	i;
 
 	i = 0;
 	while (src[i] != '\0')
@@ -55,7 +55,24 @@ char	*ft_strcpy(char *dest, const char *src)
 		i++;
 	}
 	dest[i] = '\0';
+	return (dest);
+}
 
+char	*ft_strncpy(char *dest, const char *src, unsigned int n)
+{
+	unsigned int	i;
+
+	i = 0;
+	while (i < n && src[i] != '\0')
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	while (i < n)
+	{
+		dest[i] = '\0';
+		i++;
+	}
 	return (dest);
 }
 
