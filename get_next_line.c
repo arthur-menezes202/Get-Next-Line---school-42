@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:08:14 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/08 18:55:46 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/09 16:58:08 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 #include <unistd.h>
 #include <stddef.h>
 
+#include <stdio.h>
+
 char	*line_after_n(char *buffer_rest)
 {
 	char	*newline_pos;
@@ -26,6 +28,7 @@ char	*line_after_n(char *buffer_rest)
 	newline_pos = ft_strchr(buffer_rest, '\n');
 	if (newline_pos == NULL || *(newline_pos + 1) == '\0')
 	{
+		free(buffer_rest);
 		return (NULL);
 	}
 	remaining_len = ft_strlen(newline_pos + 1);
@@ -59,7 +62,6 @@ char	*line_before_n(char *string)
 		return (NULL);
 	ft_strncpy(result, string, len);
 	result[len] = '\0';
-	free(string);
 	return (result);
 }
 
@@ -97,6 +99,7 @@ char	*get_next_line(int fd)
 		buffer_rest = ft_strjoin_free(buffer_rest, buffer);
 	}
 	free(buffer);
+	buffer = NULL;
 	if ((!buffer_rest || *buffer_rest == '\0'))
 	{
 		free(buffer_rest);
@@ -104,6 +107,8 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	line = line_before_n(buffer_rest);
+	if (!line)
+		return (NULL);
 	buffer_rest = line_after_n(buffer_rest);
 	return (line);
 }
