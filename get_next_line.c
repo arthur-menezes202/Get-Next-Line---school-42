@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:08:14 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/09 16:58:08 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/09 18:13:31 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,10 @@ char	*line_after_n(char *buffer_rest)
 		free(buffer_rest);
 		return (NULL);
 	}
-	remaining_len = ft_strlen(newline_pos + 1);
-	remaining_line = malloc(sizeof(char) * (remaining_len + 1));
+	remaining_len = ft_strlen(newline_pos);
+	remaining_line = malloc(sizeof(char) * (remaining_len));
 	if (remaining_line == NULL)
-	{
 		return (NULL);
-	}
-	free(buffer_rest);
 	ft_strcpy(remaining_line, newline_pos + 1);
 	return (remaining_line);
 }
