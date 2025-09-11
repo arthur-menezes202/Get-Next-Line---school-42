@@ -6,18 +6,11 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:08:14 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/11 10:26:20 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/11 10:35:24 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-#include <stdlib.h>
-#include <fcntl.h>
-#include <unistd.h>
-#include <stddef.h>
-
-#include <stdio.h>
 
 char	*line_after_n(char *buffer_rest)
 {
