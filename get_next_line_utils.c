@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:59:08 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/09 17:35:00 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/11 10:15:29 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ int	ft_strlen(const char *s)
 	}
 	return (contador);
 }
-
 
 char	*ft_strchr(char *s, int c)
 {
@@ -42,20 +41,6 @@ char	*ft_strchr(char *s, int c)
 		return ((char *)s);
 	}
 	return (NULL);
-}
-
-char	*ft_strcpy(char *dest, const char *src)
-{
-	unsigned int	i;
-
-	i = 0;
-	while (src[i] != '\0')
-	{
-		dest[i] = src[i];
-		i++;
-	}
-	dest[i] = '\0';
-	return (dest);
 }
 
 char	*ft_strncpy(char *dest, const char *src, unsigned int n)
