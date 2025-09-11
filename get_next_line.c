@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:08:14 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/11 10:19:48 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/11 10:26:20 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,39 +77,53 @@ char	*ft_strjoin_free(char *buffer_rest, char *buffer)
 	return (result);
 }
 
+static int	read_until_newline(int fd, char **buffer_rest)
+{
+	char	*temp_buffer;
+	int		bytes_read;
+
+	temp_buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!temp_buffer)
+		return (0);
+	bytes_read = 1;
+	while (bytes_read > 0 && !ft_strchr(*buffer_rest, '\n'))
+	{
+		bytes_read = read(fd, temp_buffer, BUFFER_SIZE);
+		if (bytes_read == -1)
+		{
+			free(temp_buffer);
+			return (0);
+		}
+		temp_buffer[bytes_read] = '\0';
+		*buffer_rest = ft_strjoin_free(*buffer_rest, temp_buffer);
+		if (!*buffer_rest)
+		{
+			free(temp_buffer);
+			return (0);
+		}
+	}
+	free(temp_buffer);
+	return (1);
+}
+
 char	*get_next_line(int fd)
 {
 	static char	*buffer_rest;
-	char		*buffer;
-	int			bytes_read;
 	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	bytes_read = 1;
-	while (bytes_read > 0 && !ft_strchr(buffer_rest, '\n'))
-	{
-		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read == -1)
-		{
-			free(buffer);
-			return (NULL);
-		}
-		buffer[bytes_read] = '\0';
-		buffer_rest = ft_strjoin_free(buffer_rest, buffer);
-	}
-	free(buffer);
-	buffer = NULL;
-	if ((!buffer_rest || *buffer_rest == '\0'))
+	if (!read_until_newline(fd, &buffer_rest))
+		return (NULL);
+	if (!buffer_rest)
+		return (NULL);
+	line = line_before_n(buffer_rest);
+	if (!line)
 	{
 		free(buffer_rest);
 		buffer_rest = NULL;
 		return (NULL);
 	}
-	line = line_before_n(buffer_rest);
-	if (!line)
-		return (NULL);
 	buffer_rest = line_after_n(buffer_rest);
 	return (line);
 }
