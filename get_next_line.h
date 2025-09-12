@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:05:05 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/11 10:38:46 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:12:12 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,6 @@
 # include <unistd.h>
 # include <stddef.h>
 # include <stdlib.h>
-
-typedef struct s_list
-{
-	char			*content;
-	struct s_list	*next;
-}	t_list;
 
 char	*get_next_line(int fd);
 int		ft_strlen(const char *s);

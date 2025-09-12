@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:08:14 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/11 10:35:24 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:12:15 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,5 +120,3 @@ char	*get_next_line(int fd)
 	buffer_rest = line_after_n(buffer_rest);
 	return (line);
 }
-// valgrind --vgdb-error=0 --show-leak-kinds=all --leak-check=full ./a.out
-// gdb -tui ./a.out

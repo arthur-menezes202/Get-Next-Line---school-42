@@ -6,7 +6,7 @@
 /*   By: armeneze <armeneze@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:59:08 by armeneze          #+#    #+#             */
-/*   Updated: 2025/09/11 10:15:29 by armeneze         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:12:06 by armeneze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 int	ft_strlen(const char *s)
 {
-	int	contador;
+	int	len;
 
-	contador = 0;
-	while (s[contador] != '\0')
+	len = 0;
+	while (s[len] != '\0')
 	{
-		contador++;
+		len++;
 	}
-	return (contador);
+	return (len);
 }
 
 char	*ft_strchr(char *s, int c)
